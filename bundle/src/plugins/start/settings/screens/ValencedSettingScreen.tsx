@@ -31,6 +31,21 @@ export default function ValencedSettingScreen() {
                                     ],
                                 },
                                 {
+                                    label: 'App icon',
+                                    settings: [Setting.AppIcon],
+                                },
+                                {
+                                    label: 'Updates',
+                                    settings: [
+                                        Setting.DiscordUpdate,
+                                        Setting.UpdatePermission,
+                                        Setting.UpdateChannel,
+                                        Setting.UpdateCheckEvery,
+                                        Setting.UpdatePopup,
+                                        Setting.UpdateLog,
+                                    ],
+                                },
+                                {
                                     label: 'Versions',
                                     settings: [
                                         Setting.ReactVersion,

@@ -11,6 +11,8 @@ dependencyResolutionManagement {
         google()
         mavenCentral()
         maven(url = "https://api.xposed.info/")
+        // Reseam, for patching Discord updates from inside Discord
+        maven(url = "https://git.reseam.app/api/packages/reseam/maven")
     }
 }
 

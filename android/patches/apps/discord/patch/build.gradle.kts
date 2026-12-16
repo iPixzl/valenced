@@ -6,3 +6,8 @@ val lspatch =
     }
 
 dependencies { implementation(files(lspatch)) }
+
+extensions.configure<app.reseam.gradle.ReseamStringsExtension>("reseamStrings") {
+    tableId = "app.valenced.patches.discord.Strings"
+    objectName = "app.valenced.patches.discord.Strings"
+}

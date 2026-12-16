@@ -18,6 +18,7 @@ import { lazyModule } from '@valenced/utils/modules/lazy'
 import { useReRender } from '@valenced/utils/react'
 import { cloneElement, useEffect } from 'react'
 import manifest from './manifest.json'
+import { checkOnLaunch } from './updates/launch'
 import type { SettingsSection } from '@valenced/discord/modules/settings'
 import type { AnyFunction, KeyWithType } from '@valenced/utils/types'
 import type {
@@ -61,6 +62,8 @@ type RefreshCallbackKey = KeyWithType<typeof sRefresher, () => void>
 
 let DEBUG_patchedNavigator = false
 
+const LaunchUpdateCheckDelay = 8000
+
 /** @see {remountHookHarness} */
 let SettingHookHarness: MemoComponentModule['default'] | undefined
 
@@ -74,6 +77,11 @@ const pluginSettings = registerInternalPlugin(manifest, {
 
             asap(DEBUG_warnUnpatchedModules)
         })
+
+        // Late, so the check never slows Discord's startup
+        setTimeout(() => {
+            checkOnLaunch().catch(noop)
+        }, LaunchUpdateCheckDelay)
 
         waitForModuleWithImportedPath<MemoComponentModule>(
             'modules/settings/native/renderer/SettingHookHarness.tsx',

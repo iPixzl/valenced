@@ -9,6 +9,15 @@ import LoaderVersionSetting from './definitions/LoaderVersionSetting'
 import ReactNativeVersionSetting from './definitions/ReactNativeVersionSetting'
 import ReactVersionSetting from './definitions/ReactVersionSetting'
 import ReloadSetting from './definitions/ReloadSetting'
+import {
+    DiscordUpdateSetting,
+    UpdateChannelSetting,
+    UpdateCheckEverySetting,
+    UpdateLogSetting,
+    UpdatePermissionSetting,
+    UpdatePopupSetting,
+} from './definitions/UpdateSettings'
+import { ValencedAppIconSetting } from './definitions/AppIconSettings'
 import ValencedDeveloperModeSetting from './definitions/ValencedDeveloperModeSetting'
 import ValencedDiscordSetting from './definitions/ValencedDiscordSetting'
 import ValencedLicenseSetting from './definitions/ValencedLicenseSetting'
@@ -29,6 +38,13 @@ registerSettingsItems({
     [Setting.HermesVersion]: HermesVersionSetting,
     [Setting.Compatibility]: CompatibilitySetting,
     [Setting.LoaderVersion]: LoaderVersionSetting,
+    [Setting.DiscordUpdate]: DiscordUpdateSetting,
+    [Setting.UpdateChannel]: UpdateChannelSetting,
+    [Setting.UpdateCheckEvery]: UpdateCheckEverySetting,
+    [Setting.UpdatePopup]: UpdatePopupSetting,
+    [Setting.UpdatePermission]: UpdatePermissionSetting,
+    [Setting.UpdateLog]: UpdateLogSetting,
+    [Setting.AppIcon]: ValencedAppIconSetting,
 })
 
 registerSettingsSection('VALENCED', {

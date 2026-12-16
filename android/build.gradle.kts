@@ -19,11 +19,29 @@ android {
         targetSdk = libs.versions.targetSdk.get().toInt()
         versionCode = 10300
         versionName = "1.3.0"
+
+        // Updating Discord from inside Discord: the Discord version the patches are made for,
+        // and the key the patch bundle in the assets must be signed with
+        val discordKt = rootProject.file("android/patches/apps/discord/patch/src/main/kotlin/app/valenced/patches/discord/Discord.kt")
+        val supported = Regex("\"com\\.discord\"\\(\"([^\"]+)\"\\)").find(discordKt.readText())?.groupValues?.get(1) ?: ""
+        buildConfigField("String", "SUPPORTED_DISCORD_VERSION", "\"$supported\"")
+        buildConfigField(
+            "String",
+            "UPDATER_BUNDLE_PUBLIC_KEY",
+            "\"${providers.gradleProperty("valenced.updaterBundlePublicKey").orNull ?: ""}\"",
+        )
+
+        // The patcher's native library, for the ABIs Discord ships
+        ndk {
+            abiFilters += (providers.gradleProperty("valenced.abis").orNull ?: "arm64-v8a,armeabi-v7a").split(",")
+        }
     }
 
     sourceSets {
         named("main") {
             kotlin.directories += "src/main/kotlin"
+            // The patch bundle Discord updates are made with, when the build provides one
+            providers.gradleProperty("valenced.updaterAssets").orNull?.let { assets.directories += it }
         }
     }
 
@@ -80,6 +98,7 @@ dependencies {
     implementation(libs.kotlinx.coroutines.android)
     implementation(libs.ktor.client.core)
     implementation(libs.ktor.client.cio)
+    implementation("app.reseam:reseam-sdk-android:1.5.0")
 
     testImplementation(libs.kotlin.test)
 }

@@ -15,16 +15,23 @@ import org.lsposed.patch.KeystoreSpec
 import org.lsposed.patch.PatchSpec
 import org.lsposed.patch.util.Logger
 
-val valenced = patch("Valenced") {
-    description("Loads Valenced and its plugins into Discord.")
+val valenced = patch(Strings.valencedTitle) {
+    description(Strings.valencedDescription)
     compatibleWith(DISCORD)
 
     val moduleOption = pathOption(
         "module",
-        title = "Valenced Xposed module",
-        description = "The Valenced Xposed module APK to load.",
+        title = Strings.moduleOptionTitle,
+        description = Strings.moduleOptionDescription,
         required = true,
     )
+
+    execute {
+        // Valenced updates Discord from inside Discord: it downloads, patches and installs the new
+        // version itself. Updating itself, an app may skip Android's confirmation.
+        manifest.addPermission("android.permission.REQUEST_INSTALL_PACKAGES")
+        manifest.addPermission("android.permission.UPDATE_PACKAGES_WITHOUT_USER_ACTION")
+    }
 
     afterWrite {
         val lspatchLog = LspatchLog(log)

@@ -9,6 +9,7 @@ import de.robv.android.xposed.callbacks.XC_LoadPackage
 import app.valenced.bridge.ValencedBridge
 import app.valenced.xposed.api.HostScope
 import app.valenced.xposed.tweaks.*
+import app.valenced.xposed.tweaks.appicon.appIcon
 import app.valenced.xposed.tweaks.base.lifecycleSupport
 import app.valenced.xposed.tweaks.base.scriptLoader
 import app.valenced.xposed.tweaks.bridge.ValencedBridgeRegistry
@@ -19,6 +20,7 @@ import app.valenced.xposed.tweaks.plugins.pluginLoader
 import app.valenced.xposed.tweaks.plugins.pluginMethods
 import app.valenced.xposed.tweaks.plugins.pluginStates
 import app.valenced.xposed.tweaks.plugins.repos.pluginRepos
+import app.valenced.xposed.tweaks.updater.discordUpdater
 
 private lateinit var modulePath: String
 
@@ -50,6 +52,8 @@ class Main : IXposedHookLoadPackage, IXposedHookZygoteInit {
         recoveryCompanion,
         discordDevSupport,
         additionalBridgeMethods,
+        discordUpdater,
+        appIcon,
         pluginLoader,
         pluginMethods,
         pluginInstallMethods,
